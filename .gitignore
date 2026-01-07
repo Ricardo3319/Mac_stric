@@ -1,0 +1,44 @@
+# Byte-compiled / caching
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env
+.env.*
+
+# Editor folders
+.vscode/
+.idea/
+
+# Python packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# Checkpoints, models and large binaries
+checkpoints/
+best_model/
+final_model.pt
+*.pt
+*.pth
+*.ckpt
+*.model
+
+# Logs and metrics
+logs/
+*.log
+*.jsonl
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.sqlite3
+
+# Keep README and scripts tracked
+!README.md
+!*.py

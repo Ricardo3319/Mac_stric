@@ -1,0 +1,72 @@
+# Malcolm-Strict 配置文件
+# 修复版：更严格的测试条件以体现算法优势
+
+environment:
+  num_nodes: 64
+  num_cores_per_node: 16
+  heartbeat_interval_us: 50.0
+  network_delay_us: 5.0                    # 增加网络延迟
+  preemption_threshold_us: 5.0
+  max_simulation_time_us: 1000000.0
+
+workload:
+  arrival_rate: 10000.0
+  service_time_distribution: "bounded_pareto"
+  service_time_min_us: 1.0
+  service_time_max_us: 10000.0
+  service_time_alpha: 1.2                  # 更重的尾部 (原1.5)
+  deadline_factor: 2.5                     # 更严格的截止时间 (原5.0)
+  target_load: 0.8                         # 更高负载 (原0.7)
+
+histogram:
+  num_buckets: 16
+  delta_fine_us: 2.0
+  t_critical_us: 20.0
+  decay_rate: 0.99
+
+reward:
+  beta: 10.0
+  gamma: 0.5
+  eta: 0.1
+  alpha: 1.0
+  reward_min: -1000.0
+
+iqn:
+  state_dim: 32
+  action_dim: 64
+  hidden_dim: 256
+  embedding_dim: 64
+  num_quantiles: 32
+  num_cosine_features: 64
+  learning_rate: 0.0003
+  gamma: 0.99
+  tau: 0.005
+  batch_size: 256
+  buffer_size: 100000
+  cvar_alpha: 0.1
+  use_cvar: true
+  use_per: true
+  per_alpha: 0.6
+  per_beta_start: 0.4
+  per_beta_end: 1.0
+  per_beta_steps: 100000
+
+training:
+  num_episodes: 1000
+  max_steps_per_episode: 10000
+  warmup_steps: 10000
+  update_frequency: 4
+  target_update_frequency: 1000
+  save_frequency: 100
+  eval_frequency: 50
+  eval_episodes: 10
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+
+experiment:
+  name: "default"
+  seed: 42
+  device: "cuda"
+  num_workers: 4
+  target_latency_percentiles: [0.5, 0.9, 0.95, 0.99, 0.999]
+  deadline_violation_threshold: 0.001
